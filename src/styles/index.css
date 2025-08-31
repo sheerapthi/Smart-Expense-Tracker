@@ -1,0 +1,128 @@
+/* src/styles/index.css */
+
+/* Tailwind imports */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base styles */
+body {
+  @apply bg-slate-100 text-slate-900 font-sans;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  @apply font-bold text-gray-900;
+}
+
+button {
+  @apply cursor-pointer transition duration-200;
+}
+
+input, select, textarea {
+  @apply border rounded p-2 w-full focus:outline-none focus:ring-2 focus:ring-blue-500;
+}
+
+ul {
+  @apply list-disc pl-5;
+}
+
+/* Container for main content */
+.container {
+  @apply max-w-full px-2 sm:px-6 lg:px-8 mx-auto;
+}
+
+/* Tables responsive */
+.table-responsive {
+  @apply overflow-x-auto;
+}
+
+table {
+  @apply w-full text-left border-collapse;
+}
+
+th, td {
+  @apply p-2 border-b border-gray-200;
+}
+
+/* Cards for expenses */
+.expense-card {
+  @apply bg-white rounded-xl shadow p-4 mb-4;
+}
+
+/* Sidebar */
+.sidebar {
+  @apply fixed top-0 left-0 h-full bg-white shadow-md transition-all duration-300 z-50;
+}
+
+.sidebar.open {
+  @apply w-64;
+}
+
+.sidebar.closed {
+  @apply w-16;
+}
+
+/* Navbar */
+.navbar {
+  @apply flex justify-between items-center p-4 bg-white shadow-md;
+}
+
+/* Mobile view adjustments */
+@media (max-width: 768px) {
+  /* Sidebar collapsed on mobile */
+  .sidebar {
+    @apply w-0 overflow-x-hidden;
+  }
+
+  .sidebar.open {
+    @apply w-64;
+  }
+
+  /* Main content padding */
+  .main-content {
+    @apply ml-0 p-4;
+  }
+
+  /* Hide sidebar labels */
+  .sidebar .menu-label {
+    @apply hidden;
+  }
+
+  /* Adjust headings */
+  h1 { @apply text-2xl; }
+  h2 { @apply text-xl; }
+  h3 { @apply text-lg; }
+
+  /* Buttons smaller on mobile */
+  button {
+    @apply py-2 px-3 text-sm;
+  }
+
+  /* Form spacing */
+  input, select, textarea {
+    @apply mb-3;
+  }
+
+  /* Expense cards stacking */
+  .expense-card {
+    @apply w-full;
+  }
+
+  /* Table scroll horizontally */
+  .table-responsive {
+    @apply overflow-x-auto;
+  }
+}
+
+/* Extra small devices (mobile phones) */
+@media (max-width: 640px) {
+  h1 { @apply text-xl; }
+  h2 { @apply text-lg; }
+  button {
+    @apply text-xs py-1 px-2;
+  }
+
+  input, select, textarea {
+    @apply text-sm;
+  }
+}
